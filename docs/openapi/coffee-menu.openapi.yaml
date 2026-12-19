@@ -1,0 +1,376 @@
+openapi: 3.1.0
+info:
+  title: RuangSeduh Specialty Coffee Menu API
+  version: 1.0.0
+  summary: Versioned read-only catalog contract for the RuangSeduh specialty coffee application.
+  description: >-
+    Static JSON REST contract serving curated Indonesian specialty coffee beverages,
+    single-origin beans, pastries, and deterministic integer-IDR customization modifiers.
+    Error payloads conform to RFC 9457 Problem Details for HTTP APIs.
+servers:
+  - url: /
+    description: Same-origin static catalog host
+paths:
+  /api/v1/menu.json:
+    get:
+      operationId: getMenuCatalog
+      summary: Fetch the RuangSeduh specialty menu catalog
+      description: >-
+        Returns the full curated Indonesian specialty coffee menu alongside modifier pricing
+        definitions in ISO 4217 IDR integer minor units (zero decimal places).
+      responses:
+        '200':
+          description: Curated menu catalog retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MenuCatalogResponse'
+        '404':
+          description: Menu catalog resource not found.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '500':
+          description: Unexpected catalog delivery or payload validation failure.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+components:
+  schemas:
+    MenuCatalogResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - schemaVersion
+        - currency
+        - taxRatePercent
+        - updatedAt
+        - modifierGroups
+        - items
+      properties:
+        schemaVersion:
+          type: string
+          const: '1.0.0'
+        currency:
+          type: string
+          const: IDR
+          description: ISO 4217 currency code represented as integer Rupiah (0 decimal places).
+        taxRatePercent:
+          type: integer
+          minimum: 0
+          maximum: 100
+          examples:
+            - 11
+        updatedAt:
+          type: string
+          format: date-time
+          description: ISO 8601 timestamp in WIB (+07:00).
+        modifierGroups:
+          $ref: '#/components/schemas/ModifierGroups'
+        items:
+          type: array
+          minItems: 14
+          items:
+            $ref: '#/components/schemas/MenuItem'
+
+    MenuCategory:
+      type: string
+      enum:
+        - espresso
+        - manual_brew
+        - non_coffee
+        - coffee_beans
+        - pastry
+
+    DrinkSizeId:
+      type: string
+      enum:
+        - regular
+        - large
+
+    TemperatureId:
+      type: string
+      enum:
+        - hot
+        - iced
+
+    MilkId:
+      type: string
+      enum:
+        - full_cream
+        - oat
+        - almond
+
+    SweetnessId:
+      type: string
+      enum:
+        - normal
+        - less_sweet
+        - no_sugar
+
+    IllustrationKey:
+      type: string
+      enum:
+        - iced_latte
+        - hot_latte
+        - espresso_black
+        - piccolo_glass
+        - v60_dripper
+        - kalita_wave
+        - iced_pourover
+        - matcha_cup
+        - cocoa_cup
+        - herbal_tea
+        - coffee_bag
+        - croissant
+        - kouign_amann
+
+    SizeModifierOption:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - volumeHint
+        - priceDeltaIdr
+      properties:
+        id:
+          $ref: '#/components/schemas/DrinkSizeId'
+        label:
+          type: string
+          minLength: 1
+        volumeHint:
+          type: string
+          minLength: 1
+        priceDeltaIdr:
+          type: integer
+          minimum: 0
+
+    TemperatureOption:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+      properties:
+        id:
+          $ref: '#/components/schemas/TemperatureId'
+        label:
+          type: string
+          minLength: 1
+
+    MilkModifierOption:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - priceDeltaIdr
+      properties:
+        id:
+          $ref: '#/components/schemas/MilkId'
+        label:
+          type: string
+          minLength: 1
+        priceDeltaIdr:
+          type: integer
+          minimum: 0
+
+    SweetnessOption:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+      properties:
+        id:
+          $ref: '#/components/schemas/SweetnessId'
+        label:
+          type: string
+          minLength: 1
+
+    ExtraShotOption:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - label
+        - priceDeltaIdr
+      properties:
+        id:
+          type: string
+          const: extra_espresso_shot
+        label:
+          type: string
+          minLength: 1
+        priceDeltaIdr:
+          type: integer
+          minimum: 0
+
+    ModifierGroups:
+      type: object
+      additionalProperties: false
+      required:
+        - sizes
+        - temperatures
+        - milks
+        - sweetnessLevels
+        - extraEspressoShot
+      properties:
+        sizes:
+          type: array
+          minItems: 2
+          items:
+            $ref: '#/components/schemas/SizeModifierOption'
+        temperatures:
+          type: array
+          minItems: 2
+          items:
+            $ref: '#/components/schemas/TemperatureOption'
+        milks:
+          type: array
+          minItems: 3
+          items:
+            $ref: '#/components/schemas/MilkModifierOption'
+        sweetnessLevels:
+          type: array
+          minItems: 3
+          items:
+            $ref: '#/components/schemas/SweetnessOption'
+        extraEspressoShot:
+          $ref: '#/components/schemas/ExtraShotOption'
+
+    MenuItemAttributes:
+      type: object
+      additionalProperties: false
+      required:
+        - oatMilkAvailable
+        - singleOrigin
+        - caffeineFree
+      properties:
+        oatMilkAvailable:
+          type: boolean
+        singleOrigin:
+          type: boolean
+        caffeineFree:
+          type: boolean
+
+    MenuItemCustomization:
+      type: object
+      additionalProperties: false
+      required:
+        - isCustomizable
+        - supportsMilk
+        - supportsSweetness
+        - supportsExtraShot
+        - availableTemperatures
+        - defaultTemperature
+        - defaultMilk
+      properties:
+        isCustomizable:
+          type: boolean
+        supportsMilk:
+          type: boolean
+        supportsSweetness:
+          type: boolean
+        supportsExtraShot:
+          type: boolean
+        availableTemperatures:
+          type: array
+          items:
+            $ref: '#/components/schemas/TemperatureId'
+        defaultTemperature:
+          oneOf:
+            - $ref: '#/components/schemas/TemperatureId'
+            - type: 'null'
+        defaultMilk:
+          oneOf:
+            - $ref: '#/components/schemas/MilkId'
+            - type: 'null'
+
+    MenuItem:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - category
+        - description
+        - basePriceIdr
+        - tastingNotes
+        - origin
+        - servingSizeLabel
+        - attributes
+        - customization
+        - illustrationKey
+        - isFeatured
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+        name:
+          type: string
+          minLength: 2
+          maxLength: 80
+        category:
+          $ref: '#/components/schemas/MenuCategory'
+        description:
+          type: string
+          minLength: 10
+          maxLength: 240
+        basePriceIdr:
+          type: integer
+          minimum: 1000
+        tastingNotes:
+          type: array
+          minItems: 2
+          maxItems: 4
+          items:
+            type: string
+            minLength: 2
+            maxLength: 32
+        origin:
+          type:
+            - string
+            - 'null'
+        servingSizeLabel:
+          type: string
+          minLength: 2
+          maxLength: 32
+        attributes:
+          $ref: '#/components/schemas/MenuItemAttributes'
+        customization:
+          $ref: '#/components/schemas/MenuItemCustomization'
+        illustrationKey:
+          $ref: '#/components/schemas/IllustrationKey'
+        isFeatured:
+          type: boolean
+
+    ProblemDetails:
+      type: object
+      description: RFC 9457 Problem Details for HTTP APIs.
+      additionalProperties: false
+      required:
+        - type
+        - title
+        - status
+        - detail
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+          minLength: 1
+        status:
+          type: integer
+          minimum: 100
+          maximum: 599
+        detail:
+          type: string
+          minLength: 1
+        instance:
+          type: string
+          format: uri-reference

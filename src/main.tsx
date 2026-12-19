@@ -1,0 +1,19 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ErrorBoundary } from '@/presentation/components/ui/ErrorBoundary';
+import { App } from './App';
+import './styles/index.css';
+
+const rootElement = document.getElementById('root');
+
+if (rootElement === null) {
+  throw new Error('Root mount element "#root" was not found in index.html.');
+}
+
+createRoot(rootElement).render(
+  <StrictMode>
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  </StrictMode>,
+);

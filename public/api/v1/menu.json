@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "1.0.0",
+  "currency": "IDR",
+  "taxRatePercent": 11,
+  "updatedAt": "2026-12-19T07:00:00+07:00",
+  "modifierGroups": {
+    "sizes": [
+      {
+        "id": "regular",
+        "label": "Reguler",
+        "volumeHint": "240 ml",
+        "priceDeltaIdr": 0
+      },
+      {
+        "id": "large",
+        "label": "Besar",
+        "volumeHint": "350 ml",
+        "priceDeltaIdr": 6000
+      }
+    ],
+    "temperatures": [
+      {
+        "id": "hot",
+        "label": "Panas"
+      },
+      {
+        "id": "iced",
+        "label": "Es"
+      }
+    ],
+    "milks": [
+      {
+        "id": "full_cream",
+        "label": "Full Cream",
+        "priceDeltaIdr": 0
+      },
+      {
+        "id": "oat",
+        "label": "Oat Milk",
+        "priceDeltaIdr": 8000
+      },
+      {
+        "id": "almond",
+        "label": "Almond Milk",
+        "priceDeltaIdr": 8000
+      }
+    ],
+    "sweetnessLevels": [
+      {
+        "id": "normal",
+        "label": "Normal"
+      },
+      {
+        "id": "less_sweet",
+        "label": "Sedikit Gula"
+      },
+      {
+        "id": "no_sugar",
+        "label": "Tanpa Gula"
+      }
+    ],
+    "extraEspressoShot": {
+      "id": "extra_espresso_shot",
+      "label": "Extra Espresso Shot",
+      "priceDeltaIdr": 7000
+    }
+  },
+  "items": [
+    {
+      "id": "es-kopi-susu-gula-aren",
+      "name": "Es Kopi Susu Gula Aren",
+      "category": "espresso",
+      "description": "Double ristretto house blend dipadukan dengan susu segar dan sirup gula aren organik Cianjur yang dimasak perlahan.",
+      "basePriceIdr": 28000,
+      "tastingNotes": ["Gula Aren", "Karamel", "Kacang Panggang"],
+      "origin": "Blend Jawa Barat & Toraja",
+      "servingSizeLabel": "240 ml",
+      "attributes": {
+        "oatMilkAvailable": true,
+        "singleOrigin": false,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": true,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["iced", "hot"],
+        "defaultTemperature": "iced",
+        "defaultMilk": "full_cream"
+      },
+      "illustrationKey": "iced_latte",
+      "isFeatured": true
+    },
+    {
+      "id": "flat-white",
+      "name": "Flat White",
+      "category": "espresso",
+      "description": "Ekstraksi double espresso bertekstur padat dengan microfoam tipis dan lembut untuk menonjolkan karakter kakao.",
+      "basePriceIdr": 34000,
+      "tastingNotes": ["Cokelat Susu", "Hazelnut", "Krim Lembut"],
+      "origin": "Blend Halu & Kintamani",
+      "servingSizeLabel": "200 ml",
+      "attributes": {
+        "oatMilkAvailable": true,
+        "singleOrigin": false,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": true,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["hot", "iced"],
+        "defaultTemperature": "hot",
+        "defaultMilk": "full_cream"
+      },
+      "illustrationKey": "hot_latte",
+      "isFeatured": true
+    },
+    {
+      "id": "americano-house-blend",
+      "name": "Americano House Blend",
+      "category": "espresso",
+      "description": "Double espresso diseduh bersama air mineral bersuhu terukur, menghadirkan cangkir bersih dengan akhir rasa karamel gelap.",
+      "basePriceIdr": 26000,
+      "tastingNotes": ["Cokelat Hitam", "Karamel", "Bersih"],
+      "origin": "Blend Jawa Barat & Toraja",
+      "servingSizeLabel": "240 ml",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": false,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": false,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["hot", "iced"],
+        "defaultTemperature": "hot",
+        "defaultMilk": null
+      },
+      "illustrationKey": "espresso_black",
+      "isFeatured": false
+    },
+    {
+      "id": "piccolo-latte",
+      "name": "Piccolo Latte",
+      "category": "espresso",
+      "description": "Ristretto tunggal dalam gelas 120 ml bersama susu hangat bertekstur halus, menjaga keseimbangan intensitas kopi dan manis susu.",
+      "basePriceIdr": 32000,
+      "tastingNotes": ["Kakao", "Karamel", "Seimbang"],
+      "origin": "Blend Halu & Kintamani",
+      "servingSizeLabel": "120 ml",
+      "attributes": {
+        "oatMilkAvailable": true,
+        "singleOrigin": false,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": true,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["hot", "iced"],
+        "defaultTemperature": "hot",
+        "defaultMilk": "full_cream"
+      },
+      "illustrationKey": "piccolo_glass",
+      "isFeatured": false
+    },
+    {
+      "id": "v60-gayo-pantan-musara",
+      "name": "V60 Gayo Pantan Musara",
+      "category": "manual_brew",
+      "description": "Seduhan tetes kertas V60 rasio 1:15 dari dataran tinggi Pantan Musara, menonjolkan aroma bunga putih dan keasaman jeruk segar.",
+      "basePriceIdr": 38000,
+      "tastingNotes": ["Floral", "Jeruk Mandarin", "Madu Hutan"],
+      "origin": "Aceh Gayo, 1.650 mdpl · Washed",
+      "servingSizeLabel": "225 ml",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": true,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": false,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["hot", "iced"],
+        "defaultTemperature": "hot",
+        "defaultMilk": null
+      },
+      "illustrationKey": "v60_dripper",
+      "isFeatured": true
+    },
+    {
+      "id": "kalita-toraja-sapan",
+      "name": "Kalita Toraja Sapan",
+      "category": "manual_brew",
+      "description": "Ekstraksi flat-bottom Kalita Wave menghasilkan tubuh yang bulat, manis gula merah, dan sentuhan cokelat hangat khas Toraja Utara.",
+      "basePriceIdr": 40000,
+      "tastingNotes": ["Cokelat", "Rempah Manis", "Gula Merah"],
+      "origin": "Toraja Utara, 1.700 mdpl · Semi-Washed",
+      "servingSizeLabel": "225 ml",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": true,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": false,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["hot", "iced"],
+        "defaultTemperature": "hot",
+        "defaultMilk": null
+      },
+      "illustrationKey": "kalita_wave",
+      "isFeatured": false
+    },
+    {
+      "id": "japanese-iced-kintamani",
+      "name": "Japanese Iced Kintamani",
+      "category": "manual_brew",
+      "description": "Kopi single origin Bali diseduh panas langsung di atas es batu jernih untuk mengunci kesegaran aroma floral dan jeruk.",
+      "basePriceIdr": 39000,
+      "tastingNotes": ["Jeruk Bali", "Floral", "Teh Hitam"],
+      "origin": "Kintamani Bali, 1.450 mdpl · Natural",
+      "servingSizeLabel": "240 ml",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": true,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": false,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["iced", "hot"],
+        "defaultTemperature": "iced",
+        "defaultMilk": null
+      },
+      "illustrationKey": "iced_pourover",
+      "isFeatured": false
+    },
+    {
+      "id": "matcha-oat-latte",
+      "name": "Matcha Oat Latte",
+      "category": "non_coffee",
+      "description": "Bubuk matcha seremonial asal Uji dikocok tangan menggunakan chasen bambu dan dipadukan dengan susu oat bertekstur lembut.",
+      "basePriceIdr": 38000,
+      "tastingNotes": ["Umami", "Teh Hijau Uji", "Krim Oat"],
+      "origin": "Uji, Kyoto · First Harvest",
+      "servingSizeLabel": "240 ml",
+      "attributes": {
+        "oatMilkAvailable": true,
+        "singleOrigin": false,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": true,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["iced", "hot"],
+        "defaultTemperature": "iced",
+        "defaultMilk": "oat"
+      },
+      "illustrationKey": "matcha_cup",
+      "isFeatured": true
+    },
+    {
+      "id": "cokelat-pekat-flores",
+      "name": "Cokelat Pekat Flores",
+      "category": "non_coffee",
+      "description": "Minuman cokelat pekat dari biji kakao fermentasi Flores 70% dengan profil rasa karamel lembut tanpa tambahan perisa buatan.",
+      "basePriceIdr": 34000,
+      "tastingNotes": ["Cokelat", "Karamel", "Rempah Hangat"],
+      "origin": "Kakao Tunggal Flores, 70%",
+      "servingSizeLabel": "240 ml",
+      "attributes": {
+        "oatMilkAvailable": true,
+        "singleOrigin": true,
+        "caffeineFree": true
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": true,
+        "supportsSweetness": true,
+        "supportsExtraShot": true,
+        "availableTemperatures": ["hot", "iced"],
+        "defaultTemperature": "hot",
+        "defaultMilk": "full_cream"
+      },
+      "illustrationKey": "cocoa_cup",
+      "isFeatured": false
+    },
+    {
+      "id": "tisane-rosella-pandan",
+      "name": "Tisane Rosella Pandan",
+      "category": "non_coffee",
+      "description": "Seduhan kelopak rosella kering dan daun pandan wangi bebas kafein, menawarkan kesegaran asam beri yang ringan.",
+      "basePriceIdr": 30000,
+      "tastingNotes": ["Floral", "Beri Segar", "Pandan"],
+      "origin": "Infusi Herbal Jawa Tengah",
+      "servingSizeLabel": "250 ml",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": false,
+        "caffeineFree": true
+      },
+      "customization": {
+        "isCustomizable": true,
+        "supportsMilk": false,
+        "supportsSweetness": true,
+        "supportsExtraShot": false,
+        "availableTemperatures": ["iced", "hot"],
+        "defaultTemperature": "iced",
+        "defaultMilk": null
+      },
+      "illustrationKey": "herbal_tea",
+      "isFeatured": false
+    },
+    {
+      "id": "biji-kopi-flores-bajawa-250g",
+      "name": "Biji Kopi Flores Bajawa 250g",
+      "category": "coffee_beans",
+      "description": "Biji sangrai tingkat medium dari lereng Gunung Inerie, ideal untuk seduh manual harian maupun espresso dengan rasa cokelat dan kacang.",
+      "basePriceIdr": 125000,
+      "tastingNotes": ["Cokelat", "Karamel", "Kacang Mete"],
+      "origin": "Ngada Flores, 1.500 mdpl · Full Washed",
+      "servingSizeLabel": "250 g · Biji Utuh",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": true,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": false,
+        "supportsMilk": false,
+        "supportsSweetness": false,
+        "supportsExtraShot": false,
+        "availableTemperatures": [],
+        "defaultTemperature": null,
+        "defaultMilk": null
+      },
+      "illustrationKey": "coffee_bag",
+      "isFeatured": true
+    },
+    {
+      "id": "biji-kopi-gayo-pantan-musara-250g",
+      "name": "Biji Kopi Gayo Pantan Musara 250g",
+      "category": "coffee_beans",
+      "description": "Biji sangrai light-to-medium pilihan roastery untuk metode V60 dan Kalita, kaya karakter floral dan manis madu hutan.",
+      "basePriceIdr": 135000,
+      "tastingNotes": ["Floral", "Jeruk Mandarin", "Madu Hutan"],
+      "origin": "Aceh Gayo, 1.650 mdpl · Washed",
+      "servingSizeLabel": "250 g · Biji Utuh",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": true,
+        "caffeineFree": false
+      },
+      "customization": {
+        "isCustomizable": false,
+        "supportsMilk": false,
+        "supportsSweetness": false,
+        "supportsExtraShot": false,
+        "availableTemperatures": [],
+        "defaultTemperature": null,
+        "defaultMilk": null
+      },
+      "illustrationKey": "coffee_bag",
+      "isFeatured": false
+    },
+    {
+      "id": "croissant-mentega",
+      "name": "Croissant Mentega",
+      "category": "pastry",
+      "description": "Pastri laminasi klasik dipanggang segar setiap pagi menggunakan mentega kultur Prancis beraroma gurih dengan lapisan luar renyah.",
+      "basePriceIdr": 28000,
+      "tastingNotes": ["Mentega Kultur", "Renyah Berlapis", "Gurih"],
+      "origin": "Dapur Panggang RuangSeduh",
+      "servingSizeLabel": "1 potong",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": false,
+        "caffeineFree": true
+      },
+      "customization": {
+        "isCustomizable": false,
+        "supportsMilk": false,
+        "supportsSweetness": false,
+        "supportsExtraShot": false,
+        "availableTemperatures": [],
+        "defaultTemperature": null,
+        "defaultMilk": null
+      },
+      "illustrationKey": "croissant",
+      "isFeatured": false
+    },
+    {
+      "id": "kouign-amann-gula-aren",
+      "name": "Kouign-Amann Gula Aren",
+      "category": "pastry",
+      "description": "Pastri lipat khas Brittany dengan lapisan karamel gula aren organik yang renyah di tepi dan lembut di bagian dalam.",
+      "basePriceIdr": 32000,
+      "tastingNotes": ["Karamel", "Gula Aren", "Renyah"],
+      "origin": "Dapur Panggang RuangSeduh",
+      "servingSizeLabel": "1 potong",
+      "attributes": {
+        "oatMilkAvailable": false,
+        "singleOrigin": false,
+        "caffeineFree": true
+      },
+      "customization": {
+        "isCustomizable": false,
+        "supportsMilk": false,
+        "supportsSweetness": false,
+        "supportsExtraShot": false,
+        "availableTemperatures": [],
+        "defaultTemperature": null,
+        "defaultMilk": null
+      },
+      "illustrationKey": "kouign_amann",
+      "isFeatured": false
+    }
+  ]
+}
